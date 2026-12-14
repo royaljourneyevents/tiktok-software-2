@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #F7F7FB;
+    color: #171717;
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.card-surface {
+  @apply bg-white rounded-2xl border border-[#32128F]/10 shadow-sm;
+}
+
+.btn-primary {
+  @apply bg-[#32128F] hover:bg-[#5126B8] text-white font-semibold px-4 py-2 rounded-xl transition-all duration-150 inline-flex items-center gap-2 shadow-sm disabled:opacity-50;
+}
+
+.btn-secondary {
+  @apply bg-[#EEE9FA] hover:bg-[#32128F]/15 text-[#32128F] font-semibold px-4 py-2 rounded-xl transition-all duration-150 inline-flex items-center gap-2;
+}
+
+.btn-danger {
+  @apply bg-[#DC2626] hover:bg-red-700 text-white font-semibold px-4 py-2 rounded-xl transition-all duration-150 inline-flex items-center gap-2;
+}

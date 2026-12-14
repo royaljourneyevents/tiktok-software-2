@@ -1,0 +1,52 @@
+{
+  "name": "tiktok-genius",
+  "version": "3.0.0",
+  "description": "TikTok Genius - Smart Tools, Smarter Growth. All-in-One TikTok Management & Growth Automation Platform.",
+  "main": "dist/main/main.js",
+  "author": "Tech Genius Software",
+  "license": "Commercial",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "npm run build:web",
+    "build:web": "vite build",
+    "preview": "vite preview --port 4173",
+    "dev:desktop": "concurrently \"npm:dev\" \"npm:dev:electron\"",
+    "dev:electron": "wait-on http://localhost:5173 && tsc -p tsconfig.main.json && electron .",
+    "build:main": "tsc -p tsconfig.main.json",
+    "package:win": "npm run build:web && npm run build:main && electron-builder --win --x64",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.19.0",
+    "axios": "^1.7.7",
+    "clsx": "^2.0.0",
+    "lucide-react": "^0.441.0",
+    "recharts": "^2.12.7",
+    "tailwind-merge": "^2.5.2",
+    "uuid": "^10.0.0",
+    "zod": "^3.23.8",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.4",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@types/uuid": "^10.0.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.0.0",
+    "electron": "^32.1.0",
+    "electron-builder": "^25.0.5",
+    "postcss": "^8.4.45",
+    "prisma": "^5.19.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.10",
+    "typescript": "^5.6.2",
+    "vite": "^5.4.3",
+    "vitest": "^2.0.5",
+    "wait-on": "^8.0.0"
+  }
+}
